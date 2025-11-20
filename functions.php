@@ -1,0 +1,30 @@
+<?php
+/**
+ * Theme functions: init, enqueue scripts and styles, include required files and widgets.
+ *
+ * @package Adsett
+ */
+if( is_user_logged_in() && !defined('THEME_DEV_MODE_ELEMENTS')){
+    define('THEME_DEV_MODE_ELEMENTS', true);
+}
+use Elementor\Plugin;
+
+require_once get_template_directory() . '/inc/classes/class-main.php';
+
+if (is_admin()) {
+    require_once get_template_directory() . '/inc/admin/admin-init.php';
+}
+
+/**
+ * Theme Require
+ */
+adsett()->require_folder('inc');
+adsett()->require_folder('inc/classes');
+adsett()->require_folder('inc/theme-options');
+adsett()->require_folder('inc/widgets');
+if (class_exists('Woocommerce')) {
+    adsett()->require_folder('woocommerce');
+}
+
+
+

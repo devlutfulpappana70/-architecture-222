@@ -1,0 +1,122 @@
+
+.pxl-scroll-top {
+	height: 50px;
+    width: 50px;
+    background-color: $primary_color;
+    border: 1px solid $primary_color;
+    color: #fff;
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    font-size: 28px;
+    text-transform: uppercase;
+    outline: none;
+    cursor: pointer;
+    text-align: center;
+    z-index: 999;
+    opacity: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    @include d-flex-align-justify-center();
+    @include transform(translate(0,30px));
+    @include transition(background .3s ease, transform .3s ease, opacity .3s ease);
+    @media (max-width: 1199px){
+		height: 40px;
+    	width: 40px;
+    	line-height: 40px;
+	}
+	&.style-2{
+		position: relative;
+		right: auto;
+		bottom: auto;
+		height: 79px;
+    	width: 79px;
+    	margin: 0 auto;
+    	color: #000;
+    	@media (max-width: 1199px){
+			height: 50px;
+	    	width: 50px;
+	    	line-height: 50px;
+    	}
+    	+.txt{
+    		font-size: 14px;
+    		letter-spacing: 0.1em;
+    		margin-top: 15px;
+    	}
+	}
+	span{
+		position: relative;
+		@include animation(icon-bounce 2s linear 0s infinite);
+	}
+	&:hover, &:focus, &:active {
+		color: $white;
+		background-color: transparent;
+		@include box-shadow( 0 8px 16px rgba(#000947, 0.3));
+		span{
+			@include animation(toTopFromBottom .6s forwards);
+		} 
+	}
+	&.on {
+		opacity: 1;
+		@include transform(translate(0,0));
+	}
+	[dir="rtl"] &{
+		right: auto;
+		left: 30px;
+	}
+	
+}
+  
+.pxl-footer{
+	color: #b6b6b6;
+	flex-shrink: 0;
+	&.pxl-footer-fixed{
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: -1;
+	}
+	&.pxl-footer-absoluted{
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+	}
+	&.footer-type-df{
+		a{
+	        color: #b6b6b6;  
+	        &:hover{
+	            color: $white;
+	        }
+	    }
+	}
+	 
+}
+
+.pxl-footer-bottom{
+	padding-top: 28px;
+	padding-bottom: 28px;
+	background: #000;
+	color: #9f9e9e; 
+	font-size: 16px;
+}
+ 
+.pxl-copyright-text{
+	a{
+		color: $white;
+	}
+}
+.footer-bottom{
+	color: #9f9e9e; 
+	font-size: 16px;
+	.elementor-widget-text-editor{
+		a{
+			color: $white;
+		}
+	}
+}
+
+.pxl-footer .pxl-primary-menu > li > a span:before{
+	display: none;
+}

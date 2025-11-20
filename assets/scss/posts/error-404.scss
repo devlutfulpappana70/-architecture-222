@@ -1,0 +1,40 @@
+.error404{
+    .pxl-main{
+        padding-top: 0;
+        padding-bottom: 0;
+        background-color: #fff;
+        background-image: url('../images/404-bg.png');
+        background-position: bottom;
+        background-repeat: no-repeat;
+        background-size: auto;
+    } 
+     
+}
+.page-404-wrap{
+    position: relative;
+    transition: background 0.3s, border 0.3s, border-radius 0.3s, box-shadow 0.3s;
+    height: 100vh;
+      
+    .page-404-inner{
+        img{
+            @media (max-width: $lg_max){
+                width: 60%;
+            }
+            @media (max-width: $sm_max){
+                width: 50%;
+            }
+        }
+        .title{
+            margin-top: 42px;
+            margin-bottom: 48px;
+            font-size: 36px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            @media (max-width: $sm_max){
+                font-size: 28px;
+            }
+        }
+    }
+    
+     
+}

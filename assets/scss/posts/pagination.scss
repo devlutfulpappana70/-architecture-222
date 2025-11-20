@@ -1,0 +1,111 @@
+.posts-pagination,
+.woocommerce-pagination{
+    padding-top: 70px;
+    @media (max-width: $lg_max){
+        padding-top: 50px;
+    }
+	&:empty{
+		display: none;
+	}
+	.pagination-inner{
+		@include d-flex();
+		margin: -5px;
+		align-items: center;
+	}
+	.page-numbers,
+	.post-page-numbers{
+		flex: 0 0 auto;
+		margin: 5px; 
+		vertical-align: top;
+		text-align: center;
+        font-size: 20px;
+        text-align: center;
+        width: 30px;
+        height: 50px;
+        @include d-flex-align-justify-center(); 
+        background-color: transparent;
+        border: 1px solid transparent;
+        color: $body_color;
+        @include border-radius(50%);
+        &.prev{
+        	margin-right: 15px;
+        }
+        &.next{
+        	margin-left: 15px;
+        }
+        &.prev,
+        &.next{
+        	width: 50px;
+			box-shadow: 0px 0px 1px 1px #b5b5b58a;
+		} 
+		&.dots{
+			line-height: 30px;
+		}
+		&:hover,
+		&.current{
+			color: $heading_color;
+			&.prev,
+			&.next{
+				box-shadow: 0px 0px 1px 1px $heading_color;
+			}
+		}
+	}
+	 
+	&.page-links{
+		justify-content: start;
+	}
+}
+ 
+.comment-list-wrap{
+	.navigation{
+		justify-content: flex-end;
+	}
+}
+.pxl-entry-content + .navigation.page-links{
+	margin-top: 0;
+}
+.navigation.page-links{
+    margin-top: 26px;
+    margin-bottom: 20px;
+    @include d-flex();
+	margin-left: -5px;
+	margin-right: -5px;
+	align-items: center;
+	.post-nav-links{
+		margin: 0 5px;
+		@include d-flex();
+		align-items:center;
+		.post-page-numbers:first-child{
+			margin-left: 10px;
+		}
+	}
+    .post-page-numbers{
+    	flex: 0 0 auto;
+		margin: 3px; 
+		vertical-align: top;
+		text-align: center;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1;
+        text-align: center;
+        width: 46px;
+        height: 46px;
+        @include d-flex-align-justify-center(); 
+        box-shadow: 0px 0px 1px 1px #b5b5b58a;
+        color: $body_color;
+        @include border-radius(46px);
+		&.dots{
+			line-height: 30px;
+		}
+		&:hover,
+		&.current{
+			color: $heading_color;
+			box-shadow: 0px 0px 1px 1px $heading_color;
+		}
+    }
+}
+.post-type-archive-portfolio{
+	.pagination-inner {
+		justify-content:center;		
+	}
+}

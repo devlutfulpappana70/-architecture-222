@@ -1,0 +1,81 @@
+li.pxl-megamenu{
+	position: static;
+}
+.pxl-mega-menu{
+	@media (max-width: $lg_max){
+		.elementor-section{
+			background-image: none !important;
+			background-color: transparent !important;
+		}
+		.elementor-background-overlay{
+			background-image: none !important;
+			background-color: transparent !important;
+		}
+	}
+	.pxl-heading-wrap{
+		margin-bottom: 12px;
+		.heading-title{
+			position: relative;
+		    padding-bottom: 16px;
+		    overflow: hidden;
+		    &:before {
+			    content: "";
+	            width: 100%;
+	            height: 1px;
+	            background-color: #d9d9d9;
+	            position: absolute;
+	            bottom: 0;
+	            left: 0;
+			}
+			&:after {
+			    content: "";
+	            width: 55%;
+	            height: 1px;
+	            background-color: $primary_color;
+	            position: absolute;
+	            bottom: 0;
+	            left: 0;
+	            @include transition(transform .3s linear);
+			}
+		}
+	} 
+} 
+
+
+.pxl-primary-menu .sub-menu.pxl-mega-menu{
+    width: 100%;
+    @media (min-width: $xl_min){
+		left: 0;
+		padding: 0;
+		overflow: hidden;
+		@include box-shadow(0px 15px 30px -40px rgba(27, 26, 26, 0.9));
+	}
+}
+.sub-menu.pxl-mega-menu{
+    width: 100%;
+}
+
+@media (min-width: $xl_min){
+	.header-main-menu{
+		.sub-menu.pxl-mega-menu{
+			padding-left: 35px;
+			padding-right: 35px;
+		}
+	}
+	.pxl-primary-menu .sub-menu.pxl-mega-menu a{
+		border-bottom: 0;
+		&:hover{
+			color: $primary_color;
+			background-color: transparent;
+		}
+	}
+	.pxl-primary-menu .sub-menu.pxl-mega-menu .current-menu-item > a, 
+	.pxl-primary-menu .sub-menu.pxl-mega-menu .current-menu-ancestor > a{
+		color: $primary_color;
+		background-color: transparent;
+	}
+
+	.pxl-primary-menu .mn-home-item.pxl-megamenu .sub-menu.pxl-mega-menu{
+		width: 100vw;
+	}
+} 

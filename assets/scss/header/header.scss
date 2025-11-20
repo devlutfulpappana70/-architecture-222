@@ -1,0 +1,24 @@
+@import 'desktop';
+@import 'mobile';
+.pxl-header-logo{
+	a{
+		display: block;
+		@media (max-width: $lg_max){
+			padding-top: 20px;
+			padding-bottom: 20px;
+		}
+		img{
+			max-width: 132px;
+		}
+	}
+}
+
+a.logo-mobile{
+	padding-top: 10px;
+	padding-bottom: 10px;
+	display: block;
+	max-width: $logo_mobile_width;
+}
+
+
+

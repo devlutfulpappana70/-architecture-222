@@ -1,0 +1,41 @@
+.pxl-archive-post{
+	&:not(.sticky){
+		.pxli-thumbtack{
+			display: none;
+		}
+	}
+}
+body:not(.theme-core){
+	.post-tags-share{
+		justify-content: flex-start;
+	}
+	.single-next-prev-nav{
+		.nav-label-wrap{
+			margin-bottom: 0;
+		}
+		.nav-title-wrap{
+			display: none;
+		}
+	}
+	.commentlist >li:first-child{
+		.comment-avatar{
+			padding-bottom: 16px;
+		}
+	}
+}
+  
+.post-password-form{
+	position: relative;
+	input[type="submit"]{
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		height: 50px;
+    	padding: 13px 35px 13px 35px;
+	}
+}
+.wp-block-column{
+	blockquote{
+		margin: 0;
+	}
+}

@@ -1,0 +1,76 @@
+.pxl-section-offset-left{
+    @media (min-width: 1280px){
+        &.pxl-container-width-container-1200{
+            padding-left: calc( (100% - 1200px)/2) !important;
+            &.pxl-section-gap-no{
+                padding-left: calc( (100% - 1170px)/2) !important;
+            }
+        }
+    }
+}
+.pxl-section-offset-right{
+    @media (min-width: 1280px){
+        &.pxl-container-width-container-1200{
+            padding-right: calc( (100% - 1200px)/2) !important;
+            &.pxl-section-gap-no{
+                padding-right: calc( (100% - 1170px)/2) !important;
+            }
+        }
+    }
+}
+.elementor-section.m--10 .elementor-container{
+	margin: -10px;
+} 
+
+.pxl-wg-move-from-left{
+    .elementor-widget-container{
+        clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
+        transform-origin: 50% 50%;
+        transition: 2s cubic-bezier(0.5, 0.5, 0, 1);
+        @include transform(scale(1.5) translate(-100px, 0px));
+        &.pxl-animated{
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            @include transform(scale(1) translate(0px, 0px));
+        }
+    }
+}
+.pxl-wg-move-from-right{
+    .elementor-widget-container{
+        clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
+        transform-origin: 50% 50%;
+        transition: 2s cubic-bezier(0.5, 0.5, 0, 1);
+        @include transform(scale(1.5) translate(100px, 0px));
+        &.pxl-animated{
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            @include transform(scale(1) translate(0px, 0px));
+        }
+    }
+}
+
+.elementor-section.pxl-section-3cols{
+    .elementor-column{
+        @media (min-width: $xl_min){
+            flex: 0 0 auto;
+            width: 33.33333333%;
+        }
+    }
+}
+@media (max-width: $xs_max){
+    .elementor-section.coming-soon{
+        min-height: 100vh;
+        @include d-flex();
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+         
+    }
+}
+.pxl-entry-content .elementor-inner-section.gx-25 > .elementor-column-gap-default{
+    margin: 0 -12.5px;
+    > .elementor-column > .elementor-element-populated{
+        padding: 0 12.5px;
+    }
+}
+.elementor-section .elementor-widget:not(:last-child) {
+    margin-bottom: 0;
+}

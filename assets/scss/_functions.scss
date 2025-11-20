@@ -1,0 +1,228 @@
+$grid-breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1400px
+) !default;
+
+$screen_breakpoints: (
+    laptop: 1599px,
+    tablet_extra: 1199px,
+    tablet: 991px,
+    mobile_extra: 767px,
+    mobile: 575px
+) !default;
+
+ 
+$spacers: (
+    0: 0,
+    5: 5px,
+    10: 10px,
+    12: 12px,
+    15: 15px,
+    16: 16px,
+    18: 18px,
+    20 : 20px,
+    25 : 25px,
+    30 : 30px,
+    40 : 40px,
+    50 : 50px,
+    60 : 60px,
+    70 : 70px,
+    80 : 80px,
+    90 : 90px,
+    100 : 100px
+) !default;
+
+@each $key, $val in $spacers {
+    .d-flex-wrap.gx-#{$key},
+    .d-flex-auto.gx-#{$key},
+    .d-flex.gx-#{$key}{
+        margin-left: #{$key/-2}px;
+        margin-right: #{$key/-2}px;
+        >*{
+            padding-left: #{$key/2}px;
+            padding-right: #{$key/2}px;
+        }
+    }
+    .d-flex-wrap.gxm-#{$key},
+    .d-flex-auto.gxm-#{$key},
+    .d-flex.gxm-#{$key}{
+        margin-left: #{$key/-2}px;
+        margin-right: #{$key/-2}px;
+        >*{
+            margin-left: #{$key/2}px;
+            margin-right: #{$key/2}px;
+        }
+    }
+    
+}
+@each $breakpoint, $min_width in $grid-breakpoints {
+    @media (min-width: $min_width){
+        @each $key, $val in $spacers {
+            .d-flex-wrap.gx-#{$breakpoint}-#{$key},
+            .d-flex-auto.gx-#{$breakpoint}-#{$key},
+            .d-flex.gx-#{$breakpoint}-#{$key}{
+                margin-left: #{$key/-2}px;
+                margin-right: #{$key/-2}px;
+                >*{
+                    padding-left: #{$key/2}px;
+                    padding-right: #{$key/2}px;
+                }
+            }
+            .d-flex-wrap.gxm-#{$breakpoint}-#{$key},
+            .d-flex-auto.gxm-#{$breakpoint}-#{$key},
+            .d-flex.gxm-#{$breakpoint}-#{$key}{
+                margin-left: #{$key/-2}px;
+                margin-right: #{$key/-2}px;
+                >*{
+                    margin-left: #{$key/2}px;
+                    margin-right: #{$key/2}px;
+                }
+            } 
+        }
+    }
+}
+
+@each $breakpoint, $min_width in $grid-breakpoints {
+    @media (min-width: $min_width){
+        .overflow-hidden-#{$breakpoint}{
+            overflow: hidden !important;
+        }  
+    }
+}
+
+@each $breakpoint, $max_width in $screen_breakpoints {
+    @media (max-width: $max_width){
+        .pxl-parallax-#{$breakpoint}-no{
+            *[data-parallax]{
+                transform: translate3d(0px, 0, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scaleX(1) scaleY(1) scaleZ(1) !important;
+                -webkit-transform: translate3d(0px, 0, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scaleX(1) scaleY(1) scaleZ(1) !important;
+            }
+        }  
+    }
+}
+
+.pxl-swiper-arrows-false{
+    .pxl-slider-arrow-wrap{
+        display: none;
+    }
+}
+@each $breakpoint, $max_width in $screen_breakpoints {
+    @media (max-width: $max_width){
+        .pxl-swiper-arrows-#{$breakpoint}-false{
+            .pxl-slider-arrow-wrap{
+                display: none;
+            }
+        }
+        .pxl-swiper-arrows-#{$breakpoint}-true{
+            .pxl-slider-arrow-wrap{
+                display: flex;
+            }
+        } 
+    }
+}
+
+.pxl-swiper-dots-false{
+    .pxl-slider-dots{
+        display: none;
+    }
+}
+@each $breakpoint, $max_width in $screen_breakpoints {
+    @media (max-width: $max_width){
+        .pxl-swiper-dots-#{$breakpoint}-false{
+            .pxl-slider-dots{
+                display: none;
+            }
+        }
+        .pxl-swiper-dots-#{$breakpoint}-true{
+            .pxl-slider-dots{
+                display: flex;
+            }
+        } 
+    }
+}
+ 
+
+.pxl-slider-dots-direction-column{
+    .pxl-slider-pagination-fraction{
+        margin: -9px 0;
+        > * {
+            margin: 9px 0;
+        }
+    }
+    .pxl-slider-pagination-fraction .divider {
+        width: 1px;
+        height: 75px;
+    } 
+}
+@each $breakpoint, $max_width in $screen_breakpoints {
+    @media (max-width: $max_width){
+        .pxl-slider-dots-direction-#{$breakpoint}-column{
+            .pxl-slider-pagination-fraction{
+                margin: -9px 0;
+                > * {
+                    margin: 9px 0;
+                }
+            }
+            .pxl-slider-pagination-fraction .divider {
+                width: 1px;
+                height: 40px;
+            } 
+        }
+        .pxl-slider-dots-direction-#{$breakpoint}-row{
+            .pxl-slider-pagination-fraction{
+                margin: 0 -9px;
+                width: auto;
+                > * {
+                    margin: 0 9px;
+                }
+            }
+            .pxl-slider-pagination-fraction .divider {
+                width: 40px;
+                height: 1px;
+            } 
+        }
+         
+    }
+}
+
+.pxl-border-anm.bw-no{
+    border-width: 0;
+}
+.pxl-border-anm.bw-yes{
+    border-width: var(--bd-width);
+}
+@each $breakpoint, $max_width in $screen_breakpoints {
+    @media (max-width: $max_width){
+        .pxl-border-anm.bw-#{$breakpoint}-no{
+            border-width: 0;
+        }
+        .pxl-border-anm.bw-#{$breakpoint}-yes{
+            border-width: var(--bd-width);
+        }
+    }
+} 
+
+.elementor-column.pxl-column-element-grow {
+    @include flex-basic();
+}
+.elementor-column.pxl-column-element-auto {
+    @include flex-auto();
+}
+@each $breakpoint, $max_width in $screen_breakpoints {
+    @media (max-width: $max_width){
+        .elementor-column.pxl-column-element-#{$breakpoint}-full {
+            @include flex-100();
+        }
+        .elementor-column.pxl-column-element-#{$breakpoint}-grow {
+            @include flex-basic();
+        }
+        .elementor-column.pxl-column-element-#{$breakpoint}-auto {
+            @include flex-auto();
+        }
+    }
+}
+
